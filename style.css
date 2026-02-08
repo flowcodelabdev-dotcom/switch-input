@@ -1,0 +1,48 @@
+:root {
+    --switch-width: 55px;
+    --switch-height: 35px;
+    --switch-handle-size: 25px;
+    --switch-handle-color: gray;
+    --switch-bg-color-primary: lightgray;
+    --switch-bg-color-secondary: red;
+}
+
+.switch {
+    width: var(--switch-width);
+    height: var(--switch-height);
+    background-color: var(--switch-bg-color-primary);
+    display: flex;
+    border-radius: 20px;
+    padding-inline: 5px;
+    transition: background-color .3s;
+}
+
+.switch input {
+    display: none;
+}
+
+.switch .handle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.switch .handle::before {
+    content: "";
+    width: var(--switch-handle-size);
+    height: var(--switch-handle-size);
+    background-color: var(--switch-handle-color);
+    position: absolute;
+    left: 0;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.switch:has(input:checked) {
+    background-color: var(--switch-bg-color-secondary);
+}
+
+.switch:has(input:checked) .handle::before {
+    left: calc(100% - var(--switch-handle-size));
+}
